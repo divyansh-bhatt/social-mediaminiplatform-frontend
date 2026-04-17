@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-bg-base text-text-primary font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thin custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-text-muted; }
+
+  ::selection { @apply bg-brand/30 text-text-primary; }
+}
+
+@layer components {
+  .cs-card {
+    @apply bg-bg-card border border-bg-border rounded-cs-lg shadow-card
+           transition-colors hover:border-bg-border/80;
+  }
+
+  .cs-btn-primary {
+    @apply bg-brand hover:bg-brand-hover text-white font-display font-semibold
+           px-4 py-1.5 rounded-cs text-sm transition-all duration-150
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cs-btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-elevated
+           px-3 py-1.5 rounded-cs text-sm font-display font-medium
+           transition-all duration-150 active:scale-95;
+  }
+
+  .cs-btn-outline {
+    @apply border border-bg-border text-text-secondary hover:border-brand hover:text-brand
+           px-4 py-1.5 rounded-cs text-sm font-display font-medium
+           transition-all duration-150;
+  }
+
+  .cs-input {
+    @apply bg-bg-elevated border border-bg-border rounded-cs px-3 py-2
+           text-text-primary placeholder-text-muted font-mono text-sm
+           focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30
+           transition-all duration-150 w-full;
+  }
+
+  .cs-tag {
+    @apply font-mono text-xs text-brand bg-brand/10 px-2 py-0.5 rounded-cs
+           hover:bg-brand/20 transition-colors cursor-pointer;
+  }
+
+  .vote-btn {
+    @apply flex items-center gap-1 text-text-muted hover:text-upvote
+           transition-colors duration-100 font-mono text-xs font-medium;
+  }
+
+  .vote-btn.active { @apply text-upvote; }
+
+  .nav-link {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-elevated
+           px-3 py-2 rounded-cs flex items-center gap-2 text-sm font-display
+           font-medium transition-all duration-150;
+  }
+
+  .nav-link.active { @apply text-text-primary bg-bg-elevated; }
+}
